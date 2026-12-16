@@ -94,6 +94,7 @@ link-macos: stow-$(OS)
 	mkdir -p $(HOME)/.codex/skills
 	bin/link-codex-config
 	$(STOW) -v --no-folding -t $(HOME) codex
+	bin/prepare-pi-config
 	$(STOW) -v --no-folding -t $(HOME) pi
 	@echo "Dotfiles symlinked successfully"
 
@@ -114,6 +115,7 @@ link-linux: stow-$(OS)
 	mkdir -p $(HOME)/.codex/skills
 	bin/link-codex-config
 	$(STOW) -v --no-folding -t $(HOME) codex
+	bin/prepare-pi-config
 	$(STOW) -v --no-folding -t $(HOME) pi
 
 unlink: stow-$(OS)

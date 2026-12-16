@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Prepare ~/.pi/agent before `stow pi`:
+#   - back up real files that would block stow (e.g. an existing mcp.json)
+#   - seed settings.json from a template if missing (copied, not linked,
+#     because pi writes machine-specific state like deviceId into it)
+# Credentials (auth.json, mcp-auth.json) are never touched or tracked.
+
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PI_DIR="$HOME/.pi/agent"
+
+mkdir -p "$PI_DIR"
+
+for name in mcp.json skills; do
+  target="$PI_DIR/$name"
+  if [[ -e "$target" && ! -L "$target" ]]; then
+    mv -v "$target" "$target.bak"
+  fi
+done
+
+if [[ ! -e "$PI_DIR/settings.json" ]]; then
+  cp -v "$DOTFILES/agent-config/pi/settings.json" "$PI_DIR/settings.json"
+fi
